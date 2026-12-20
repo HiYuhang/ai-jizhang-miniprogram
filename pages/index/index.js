@@ -1,44 +1,58 @@
-const app = getApp();
+const storage = require('../../utils/storage.js');
+const parser = require('../../utils/parser.js');
 
 Page({
   data: {
-    records: [],
-    monthExpense: 0,
-    monthIncome: 0
+    totalAssets: '0.00',
+    todayExpense: '0.00',
+    monthIncome: '0.00',
+    monthExpense: '0.00',
+    recent: []
   },
 
   onShow() {
-    this.loadRecords();
+    this.loadData();
   },
 
-  loadRecords() {
-    const records = wx.getStorageSync('records') || [];
+  loadData() {
+    const records = storage.getRecords();
+    const today = parser.getToday();
     const now = new Date();
-    const currentMonth = now.getMonth();
-    const currentYear = now.getFullYear();
+    const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
 
-    let monthExpense = 0;
-    let monthIncome = 0;
+    let todayExp = 0, monInc = 0, monExp = 0;
+    records.forEach(r => {
+      if (r.date === today && r.type === 'expense') todayExp += r.amount;
+      if (r.date.startsWith(ym)) {
+        if (r.type === 'income') monInc += r.amount;
+        else monExp += r.amount;
+      }
+    });
 
-    const recent = records
-      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
-      .slice(0, 20)
-      .map(item => {
-        const d = new Date(item.timestamp);
-        if (d.getMonth() === currentMonth && d.getFullYear() === currentYear) {
-          if (item.type === 'expense') monthExpense += item.amount;
-          else monthIncome += item.amount;
-        }
-        return {
-          ...item,
-          date: `${d.getMonth()+1}/${d.getDate()}`
-        };
-      });
+    const recent = records.slice(0, 10).map(r => ({
+      ...r,
+      amount: Number(r.amount).toFixed(2)
+    }));
 
     this.setData({
-      records: recent,
-      monthExpense: monthExpense.toFixed(2),
-      monthIncome: monthIncome.toFixed(2)
+      totalAssets: storage.getBalance().toFixed(2),
+      todayExpense: todayExp.toFixed(2),
+      monthIncome: monInc.toFixed(2),
+      monthExpense: monExp.toFixed(2),
+      recent
     });
+  },
+
+  goAdd() {
+    wx.switchTab({ url: '/pages/add/add' });
+  },
+
+  goAI() {
+    wx.switchTab({ url: '/pages/add/add' });
+  },
+
+  viewDetail(e) {
+    // 可扩展详情
+    wx.showToast({ title: '点击了账单', icon: 'none' });
   }
 });

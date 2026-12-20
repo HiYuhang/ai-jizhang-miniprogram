@@ -1,14 +1,15 @@
 // app.js
 App({
   onLaunch() {
-    // 初始化本地存储
-    const records = wx.getStorageSync('records') || [];
-    if (records.length === 0) {
+    if (!wx.getStorageSync('records')) {
       wx.setStorageSync('records', []);
     }
-    console.log('AI记账小程序启动');
+    console.log('AI智能记账小程序启动');
   },
   globalData: {
-    userInfo: null
+    categories: {
+      expense: ['餐饮', '交通', '购物', '娱乐', '居住', '医疗', '教育', '其他'],
+      income: ['工资', '奖金', '投资', '红包', '其他收入']
+    }
   }
-})
+});

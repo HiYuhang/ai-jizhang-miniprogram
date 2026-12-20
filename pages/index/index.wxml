@@ -1,31 +1,45 @@
 <view class="container">
-  <view class="card summary">
-    <view class="summary-item">
-      <text class="label">本月支出</text>
-      <text class="amount expense">-¥{{monthExpense}}</text>
+  <!-- 汇总卡片 -->
+  <view class="summary-card">
+    <view class="total-assets">
+      <text class="label">总资产</text>
+      <text class="big-amount">¥{{totalAssets}}</text>
     </view>
-    <view class="summary-item">
-      <text class="label">本月收入</text>
-      <text class="amount income">+¥{{monthIncome}}</text>
+    <view class="sub-summary">
+      <view class="item">
+        <text class="sub-label">今日支出</text>
+        <text class="sub-amount expense">-¥{{todayExpense}}</text>
+      </view>
+      <view class="item">
+        <text class="sub-label">本月收入</text>
+        <text class="sub-amount income">+¥{{monthIncome}}</text>
+      </view>
+      <view class="item">
+        <text class="sub-label">本月支出</text>
+        <text class="sub-amount expense">-¥{{monthExpense}}</text>
+      </view>
     </view>
   </view>
 
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <button class="action-btn" bindtap="goAdd">+记账</button>
+    <button class="action-btn ai" bindtap="goAI">AI记账</button>
+  </view>
+
+  <!-- 最近账单 -->
   <view class="section-title">最近账单</view>
-  
-  <block wx:if="{{records.length > 0}}">
-    <view class="card record" wx:for="{{records}}" wx:key="id">
-      <view class="record-left">
-        <text class="category">{{item.category}}</text>
+  <block wx:if="{{recent.length > 0}}">
+    <view class="record-item" wx:for="{{recent}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="left">
+        <text class="cat">{{item.category}}</text>
         <text class="note">{{item.note}}</text>
       </view>
-      <view class="record-right">
-        <text class="amount {{item.type}}">{{item.type === 'income' ? '+' : '-'}}¥{{item.amount}}</text>
+      <view class="right">
+        <text class="amt {{item.type}}">{{item.type==='income'?'+':'-'}}¥{{item.amount}}</text>
         <text class="date">{{item.date}}</text>
       </view>
     </view>
   </block>
-  
-  <view wx:else class="empty">
-    <text>还没有账单，去记一笔吧～</text>
-  </view>
+  <view wx:else class="empty">还没有记账，快去记一笔吧</view>
 </view>
