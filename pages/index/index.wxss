@@ -1,0 +1,50 @@
+.summary {
+  display: flex;
+  justify-content: space-around;
+}
+.summary-item {
+  text-align: center;
+}
+.label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+.amount {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-top: 10rpx;
+}
+.expense { color: #ff6b6b; }
+.income { color: #07c160; }
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin: 30rpx 0 20rpx;
+}
+
+.record {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.category {
+  font-weight: bold;
+  display: block;
+}
+.note {
+  font-size: 24rpx;
+  color: #999;
+}
+.date {
+  font-size: 22rpx;
+  color: #bbb;
+  display: block;
+  text-align: right;
+}
+.empty {
+  text-align: center;
+  color: #999;
+  padding: 100rpx 0;
+}

@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="card summary">
+    <view class="summary-item">
+      <text class="label">本月支出</text>
+      <text class="amount expense">-¥{{monthExpense}}</text>
+    </view>
+    <view class="summary-item">
+      <text class="label">本月收入</text>
+      <text class="amount income">+¥{{monthIncome}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">最近账单</view>
+  
+  <block wx:if="{{records.length > 0}}">
+    <view class="card record" wx:for="{{records}}" wx:key="id">
+      <view class="record-left">
+        <text class="category">{{item.category}}</text>
+        <text class="note">{{item.note}}</text>
+      </view>
+      <view class="record-right">
+        <text class="amount {{item.type}}">{{item.type === 'income' ? '+' : '-'}}¥{{item.amount}}</text>
+        <text class="date">{{item.date}}</text>
+      </view>
+    </view>
+  </block>
+  
+  <view wx:else class="empty">
+    <text>还没有账单，去记一笔吧～</text>
+  </view>
+</view>
