@@ -1,0 +1,9 @@
+.ai-box { margin-bottom: 30rpx; }
+.title { font-size: 32rpx; font-weight: bold; margin-bottom: 20rpx; }
+.ai-input { width: 100%; min-height: 120rpx; border: 1rpx solid #eee; border-radius: 12rpx; padding: 20rpx; margin-bottom: 20rpx; }
+.parsed-preview { margin-top: 20rpx; padding: 20rpx; background: #f0f9ff; border-radius: 12rpx; font-size: 26rpx; color: #07c160; }
+
+.form-item { display: flex; align-items: center; margin-bottom: 30rpx; }
+.label { width: 120rpx; color: #666; }
+input, .picker { flex: 1; border-bottom: 1rpx solid #eee; padding: 10rpx 0; }
+.picker { color: #333; }

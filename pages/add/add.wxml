@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- AI自然语言入口 -->
+  <view class="ai-box card">
+    <view class="title">AI智能记账</view>
+    <textarea class="ai-input" placeholder="例如：今天午饭花了35元、昨天打车28块、工资收入8000" bindinput="onAIInput" value="{{aiText}}" auto-height />
+    <button class="btn-primary" bindtap="parseAI" disabled="{{!aiText}}">智能识别</button>
+    <view wx:if="{{parsed}}" class="parsed-preview">
+      识别结果：{{parsed.type==='income'?'收入':'支出'}} ¥{{parsed.amount}} | {{parsed.category}} | {{parsed.date}}
+    </view>
+  </view>
+
+  <!-- 手动记账表单 -->
+  <view class="form card">
+    <view class="form-item">
+      <text class="label">类型</text>
+      <radio-group bindchange="onTypeChange">
+        <label><radio value="expense" checked="{{form.type==='expense'}}"/> 支出</label>
+        <label><radio value="income" checked="{{form.type==='income'}}"/> 收入</label>
+      </radio-group>
+    </view>
+    <view class="form-item">
+      <text class="label">金额</text>
+      <input type="digit" placeholder="0.00" value="{{form.amount}}" bindinput="onAmountInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">分类</text>
+      <picker mode="selector" range="{{categories}}" value="{{catIndex}}" bindchange="onCatChange">
+        <view class="picker">{{form.category || '请选择分类'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{form.date}}" bindchange="onDateChange">
+        <view class="picker">{{form.date}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">备注</text>
+      <input placeholder="可选" value="{{form.note}}" bindinput="onNoteInput" />
+    </view>
+    <button class="btn-primary" bindtap="submit">保存记账</button>
+  </view>
+</view>

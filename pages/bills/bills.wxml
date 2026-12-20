@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="search-bar card">
+    <input placeholder="搜索备注或分类" bindinput="onSearch" value="{{keyword}}" />
+  </view>
+
+  <view class="filters">
+    <picker mode="selector" range="{{['全部','支出','收入']}}" bindchange="onTypeFilter">
+      <view class="filter-item">{{typeFilterText}}</view>
+    </picker>
+  </view>
+
+  <block wx:if="{{filtered.length > 0}}">
+    <view class="record-item card" wx:for="{{filtered}}" wx:key="id">
+      <view class="left">
+        <text class="cat">{{item.category}}</text>
+        <text class="note">{{item.note}}</text>
+      </view>
+      <view class="right">
+        <text class="amt {{item.type}}">{{item.type==='income'?'+':'-'}}¥{{item.amount}}</text>
+        <text class="date">{{item.date}}</text>
+        <text class="del" bindtap="delete" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">暂无账单</view>
+</view>

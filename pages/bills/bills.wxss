@@ -1,0 +1,6 @@
+.search-bar input {
+  border: 1rpx solid #eee; border-radius: 40rpx; padding: 16rpx 30rpx;
+}
+.filters { margin: 20rpx 0; }
+.filter-item { display: inline-block; padding: 10rpx 30rpx; background: #fff; border-radius: 40rpx; }
+.del { font-size: 22rpx; color: #ff5252; margin-top: 8rpx; }

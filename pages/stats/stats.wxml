@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card summary">
+    <view class="item">
+      <text class="label">本月收入</text>
+      <text class="val income">+¥{{monthIncome}}</text>
+    </view>
+    <view class="item">
+      <text class="label">本月支出</text>
+      <text class="val expense">-¥{{monthExpense}}</text>
+    </view>
+    <view class="item">
+      <text class="label">结余</text>
+      <text class="val">¥{{balance}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">支出分类占比</view>
+  <view class="chart">
+    <view class="bar-item" wx:for="{{expenseCats}}" wx:key="name">
+      <view class="bar-label">{{item.name}}</view>
+      <view class="bar-bg">
+        <view class="bar-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+      </view>
+      <text class="bar-val">¥{{item.amount}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{expenseCats.length===0}}" class="empty">本月暂无支出数据</view>
+</view>
